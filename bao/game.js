@@ -35,12 +35,12 @@ for(const s of[1,-1]){
   cone('arm'+S,'leg',[s*.19,1.20,.45],[s*.235,.76,.38],.185,.13);
   cone('fore'+S,'leg',[s*.235,.76,.38],[s*.25,.24,.44],.125,.092);
   ell('hand'+S,'paw',[s*.255,.115,.53],[.118,.092,.155]);
-  bone('thigh'+S,'pelvis',[s*.17,1.25,-.76],[s*.24,.80,-.55]);
-  bone('shank'+S,'thigh'+S,[s*.24,.80,-.55],[s*.25,.40,-1.0]);
-  bone('foot'+S,'shank'+S,[s*.25,.40,-1.0],[s*.255,.12,-.90]);
-  cone('thigh'+S,'thigh',[s*.155,1.22,-.76],[s*.24,.82,-.60],.265,.165);
-  cone('shank'+S,'leg',[s*.24,.80,-.60],[s*.25,.41,-.98],.155,.092);
-  cone('foot'+S,'leg',[s*.25,.41,-.98],[s*.255,.16,-.92],.09,.088);
+  bone('thigh'+S,'pelvis',[s*.17,1.25,-.76],[s*.235,.84,-.62]);
+  bone('shank'+S,'thigh'+S,[s*.235,.84,-.62],[s*.25,.43,-.945]);
+  bone('foot'+S,'shank'+S,[s*.25,.43,-.945],[s*.255,.12,-.88]);
+  cone('thigh'+S,'thigh',[s*.155,1.22,-.76],[s*.235,.85,-.645],.265,.165);
+  cone('shank'+S,'leg',[s*.235,.83,-.645],[s*.25,.43,-.925],.155,.094);
+  cone('foot'+S,'leg',[s*.25,.43,-.925],[s*.255,.16,-.885],.092,.088);
   ell('foot'+S,'paw',[s*.255,.112,-.82],[.114,.09,.17]);
 }
 bone('tail1','pelvis',[0,1.55,-1.02],[0,1.78,-1.22]);
@@ -464,9 +464,9 @@ const GAIT=[{o:[0,.25,.5,.75],b:.62,h:.17},                 // 걷기: 네 발�
             {o:[0,.62,.13,1.50],b:.29,h:.36}];              // 달리기: 뒷발 둘 -> 앞발 둘, 공중에 뜨는 순간
 const D={x:0,z:0,y:0,vy:0,yaw:0,yr:0,v:0,acc:0,g:0,phase:0,air:false,crouch:0,land:0,sit:0,wantSit:false,bark:9,barks:0,jaw:0,pet:0,petV:0,shake:9,wag:.35,wagP:0,look:[0,0],lookTo:[0,0],lookAt:1.5,watch:null,blinkAt:1.6,blink:0,earAt:2.5,earT:9,earS:1,pant:0,happy:0,lean:0,tuck:0,busy:null,bt:0,pee:0,poo:0,ps:1,kick:0};
 const gl=(a,b,g)=>a+(b-a)*g,damp=(r,dt)=>1-Math.exp(-r*dt),angd=a=>{a%=6.28319;return a>Math.PI?a-6.28319:a<-Math.PI?a+6.28319:a};
-const m4=new THREE.Matrix4(),m5=new THREE.Matrix4(),qa=new THREE.Quaternion(),qb=new THREE.Quaternion(),qc=new THREE.Quaternion(),va=V(0,0,0),vb=V(0,0,0),vc=V(0,0,0),vd=V(0,0,0),ve=V(0,0,0),side=V(0,0,0),X1=V(1,0,0),Y1=V(0,1,0);
+const m4=new THREE.Matrix4(),m5=new THREE.Matrix4(),qa=new THREE.Quaternion(),qb=new THREE.Quaternion(),qc=new THREE.Quaternion(),va=V(0,0,0),vb=V(0,0,0),vc=V(0,0,0),vd=V(0,0,0),ve=V(0,0,0),side=V(0,0,0),X1=V(1,0,0),Y1=V(0,1,0),Z1=V(0,0,1);
 const neutral=(L,out,x=D.x,z=D.z,yaw=D.yaw)=>{
-  const sx=L.C[0]*(1+(L.fr?0:.30)*D.sit),sz=L.C[2]+(L.fr?-.19:.33)*D.sit+(L.fr?-.06:.26)*D.poo,c=Math.cos(yaw),s=Math.sin(yaw);
+  const sx=L.C[0]*(1+(L.fr?0:.30)*D.sit),sz=L.C[2]+(L.fr?-.19:.33)*D.sit+(L.fr?-.06:.26)*D.poo-(L.fr?0:.15)*Math.min(1,D.v/1.6),c=Math.cos(yaw),s=Math.sin(yaw);
   return out.set(x+sx*c+sz*s,0,z-sx*s+sz*c)};
 let onStep=()=>{};
 function legsPlan(dt){
@@ -480,18 +480,18 @@ function legsPlan(dt){
       L.step=0;
       if(ph<beta){
         if(!L.down){L.down=true;L.p.y=0;onStep(L,v)}
-        L.st=ph/beta;L.roll+=((L.st>.6?(L.st-.6)/.4:0)*(.35+.45*Math.min(1,v/5))-L.roll)*damp(26,dt);
+        L.st=ph/beta;L.roll+=((L.st>.6?(L.st-.6)/.4:0)*(L.fr?1:.85)*(.35+.45*Math.min(1,v/5))-L.roll)*damp(26,dt);
         // 방향을 확 틀어 발이 너무 멀어지면 그 자리에서 새로 딛기
         if(neutral(L,va).distanceTo(L.p)>.62){L.down=false;L.from.copy(L.p)}
       }else{
         if(L.down){L.down=false;L.from.copy(L.p)}
         const s=(ph-beta)/(1-beta),T=(1-s)*(1-beta)/f,yw=D.yaw+D.yr*T,ah=D.v*T+D.v*beta/(2*f);
         neutral(L,L.to,D.x+Math.sin(yw)*ah,D.z+Math.cos(yw)*ah,yw);
-        const e=s*s*(3-2*s),lf=Math.sin(Math.PI*Math.min(1,s**.85));L.p.lerpVectors(L.from,L.to,e);L.p.y=h*lf*Math.min(1,.45+v/3);
-        L.roll+=((s<.55?1.05:-.12)*(.35+.65*Math.min(1,v/4))-L.roll)*damp(20,dt);
+        const e=s*s*(3-2*s),lf=Math.sin(Math.PI*Math.min(1,s**.85));L.p.lerpVectors(L.from,L.to,e);L.p.y=h*(L.fr?1:.72)*lf*Math.min(1,.45+v/3);
+        L.roll+=((s<.5?(L.fr?1.05:.58):-.10)*(.35+.65*Math.min(1,v/4))-L.roll)*damp(20,dt);
       }
     }else if(!L.fr&&D.pee>.02&&L.s===D.ps){                 // 쉬: 한쪽 뒷다리 들기
-      neutral(L,va);const k=D.pee,c=Math.cos(D.yaw),s=Math.sin(D.yaw),ox=L.s*.42*k,oz=-.10*k;va.x+=ox*c+oz*s;va.z+=-ox*s+oz*c;va.y=.80*k+.02*Math.sin(D.bt*9)*k;L.down=false;L.step=0;L.p.lerp(va,damp(18,dt));L.roll+=(.75*k-L.roll)*damp(14,dt);
+      neutral(L,va);va.y=.12*Math.min(1,D.pee*3);L.down=false;L.step=0;L.p.lerp(va,damp(18,dt));L.roll*=1-damp(10,dt);   // 나머지는 legIK에서
     }else if(!L.fr&&D.kick>0){                              // 응가 뒤 뒷발차기
       neutral(L,va);const w=Math.max(0,Math.sin(D.kick*15+(L.s>0?0:Math.PI)));va.x-=Math.sin(D.yaw)*.42*w;va.z-=Math.cos(D.yaw)*.42*w;va.y=.20*w;L.down=false;L.step=0;L.p.lerp(va,damp(30,dt));L.roll+=(.9*w-L.roll)*damp(26,dt);
     }else{                                                  // 멈춤: 흐트러진 발만 한 걸음씩 제자리로
@@ -506,8 +506,15 @@ function legIK(L){
   va.setFromMatrixPosition(m4.multiplyMatrices(b1.parent.matrixWorld,m5.makeTranslation(b1.position.x,b1.position.y,b1.position.z)));
   const pit=L.roll-(L.fr?0:.95*D.sit);qc.setFromAxisAngle(Y1,D.yaw).multiply(qb.setFromAxisAngle(X1,pit));
   vb.copy(L.off).applyQuaternion(qc).add(L.p);                // 발목 목표 위치
+  side.set(Math.cos(D.yaw),0,-Math.sin(D.yaw));
+  if(!L.fr&&D.pee>0&&L.s===D.ps){                             // 쉬: 엉덩이에서 다리 전체를 옆으로 벌리고 무릎을 접기
+    const k=D.pee*D.pee*(3-2*D.pee),A=L.s*(1.22+.025*Math.sin(D.bt*8))*k;
+    qa.setFromAxisAngle(Y1,D.yaw).multiply(qb.setFromAxisAngle(Z1,A));
+    vc.set(0,-.60,-.30).applyQuaternion(qa).add(va);vb.lerp(vc,k);
+    side.set(1,0,0).applyQuaternion(qa);qc.copy(qa).multiply(qb.setFromAxisAngle(X1,pit+.55*k));
+  }
   vc.copy(vb).sub(va);const mx=(L.l1+L.l2)*.998,mn=Math.abs(L.l1-L.l2)+.05;let d=vc.length();if(d>mx||d<mn){d=cl(d,mn,mx);vc.setLength(d)}
-  vc.multiplyScalar(1/d);side.set(Math.cos(D.yaw),0,-Math.sin(D.yaw)).multiplyScalar(L.sg);side.addScaledVector(vc,-side.dot(vc)).normalize();
+  vc.multiplyScalar(1/d);side.multiplyScalar(L.sg);side.addScaledVector(vc,-side.dot(vc)).normalize();
   const ca=cl((L.l1*L.l1+d*d-L.l2*L.l2)/(2*L.l1*d),-1,1),sa=Math.sqrt(1-ca*ca);
   vd.crossVectors(vc,side).multiplyScalar(sa).addScaledVector(vc,ca);ve.copy(vc).multiplyScalar(d).addScaledVector(vd,-L.l1).normalize();
   b1.parent.getWorldQuaternion(qa).invert();qb.setFromRotationMatrix(basis(vd,side,m4).multiply(L.m1));b1.quaternion.copy(qa).multiply(qb);
@@ -545,10 +552,10 @@ const potty=k=>{                                            // k: 'pee' 쉬, 'po
 const pottyStop=()=>{if(D.busy){onPotty(D.busy,'stop');D.busy=null}};
 function pottyStep(dt){
   D.kick=Math.max(0,D.kick-dt);
-  if(D.busy&&D.v<.5&&D.sit<.2){D.bt+=dt;const pe=D.busy==='pee',n=pe?PEE:POO,mk=pe?[.55]:[1.05,1.65,2.2];
+  if(D.busy&&D.v<.5&&D.sit<.2){D.bt+=dt;const pe=D.busy==='pee',n=pe?PEE:POO,mk=pe?[.75]:[1.05,1.65,2.2];
     if(D.stage<mk.length&&D.bt>mk[D.stage])onPotty(D.busy,++D.stage);
     if(D.bt>n){const k=D.busy;D.busy=null;D.happy=3;if(k==='poo')D.kick=1.15;onPotty(k,'end')}}
-  D.pee+=((D.busy==='pee'&&D.bt>.05?1:0)-D.pee)*damp(9,dt);D.poo+=((D.busy==='poo'&&D.bt>.02?1:0)-D.poo)*damp(6,dt);if(D.pee<.002)D.pee=0;if(D.poo<.002)D.poo=0}
+  D.pee+=((D.busy==='pee'&&D.bt>.05?1:0)-D.pee)*damp(6.5,dt);D.poo+=((D.busy==='poo'&&D.bt>.02?1:0)-D.poo)*damp(6,dt);if(D.pee<.002)D.pee=0;if(D.poo<.002)D.poo=0}
 function animate(t,dt){
   for(const n of BN)B[n].quaternion.identity();
   D.land*=1-damp(9,dt);D.sit+=((D.wantSit&&D.v<.6?1:0)-D.sit)*damp(6.5,dt);if(D.sit<.002)D.sit=0;
@@ -556,15 +563,15 @@ function animate(t,dt){
   pottyStep(dt);legsPlan(dt);
   const v=D.v,cy=6.28319*D.phase,w0=cl(1-D.g)*cl(v/1),w1=cl(1-Math.abs(D.g-1)),w2=cl(D.g-1),S=D.sit,br=Math.sin(t*(2.5+v*.5)),idle=cl(1-v/1.2);
   // 상하 움직임과 척추
-  let y=-.055*cl(v/2)-.05*w2+.018*w0*Math.cos(2*cy-3.9)-.045*w1*Math.cos(2*(cy-1.45))+.085*w2*Math.cos(cy-5.6);
+  let y=-.028*cl(v/2)-.062*w2+.018*w0*Math.cos(2*cy-3.9)-.045*w1*Math.cos(2*(cy-1.45))+.085*w2*Math.cos(cy-5.6);
   const fl=.27*w2*Math.cos(cy-5.9),pit=.12*w2*Math.cos(cy-3.9)+.02*w1*Math.sin(2*cy);
   if(D.crouch>0)y-=.22*Math.sin(Math.min(1,(.10-D.crouch)/.10)*1.57);y-=.17*D.land*Math.sin(D.land*3);
   const jp=D.air?cl(-D.vy*.045,-.34,.30):0;
-  const p=B.pelvis,P0=p.userData.p0;p.position.copy(P0);const tr=D.poo*Math.sin(t*47)*.006*(D.bt>.6?1:0);p.position.y+=y-.78*S-.47*D.poo-.05*D.pee+tr;p.position.z+=.02*S+.05*D.poo;p.position.x-=D.ps*.07*D.pee;
+  const p=B.pelvis,P0=p.userData.p0;p.position.copy(P0);const tr=D.poo*Math.sin(t*47)*.006*(D.bt>.6?1:0);p.position.y+=y-.78*S-.47*D.poo-.05*D.pee+tr;p.position.z+=.02*S+.05*D.poo;p.position.x-=D.ps*.09*D.pee;
   const acc=cl(-D.acc*.010,-.09,.13)*(1-w2*.5);
   D.lean+=(cl(-D.yr*v*.018,-.24,.24)-D.lean)*damp(8,dt);
   const px=pit-fl*.55-.66*S-.44*D.poo+jp+acc,wx=fl*.65+.10*S+.34*D.poo+(D.air?-.10+.22*D.tuck:0),cx=fl*.45+.02*S+.10*D.poo;
-  p.rotation.set(px,.05*w0*Math.sin(cy)-D.yr*.035,.035*w0*Math.sin(cy)+D.lean+D.ps*.17*D.pee);
+  p.rotation.set(px,.05*w0*Math.sin(cy)-D.yr*.035,.035*w0*Math.sin(cy)+D.lean+D.ps*.20*D.pee);
   B.waist.rotation.set(wx,D.yr*.045,-.02*w0*Math.sin(cy)-D.ps*.08*D.pee);B.chest.rotation.set(cx,D.yr*.05-.04*w0*Math.sin(cy),-.03*w0*Math.sin(cy)-D.ps*.09*D.pee);
   // 두리번거리기, 볼 곳 바라보기
   if(D.watch){const a=angd(Math.atan2(D.watch.x-D.x,D.watch.z-D.z)-D.yaw),q=Math.hypot(D.watch.x-D.x,D.watch.z-D.z);D.lookTo=[cl(a,-1.15,1.15),cl(Math.atan2(2-D.watch.y,q),-.5,.55)]}
@@ -699,7 +706,7 @@ onPotty=(k,e)=>{
 function pottyFx(dt){
   STREAM.visible=peeOn;
   if(peeOn){                                                // 옆으로 포물선
-    B.waist.localToWorld(va.set(D.ps*.03,-.44,-.06));const c=Math.cos(D.yaw),s=Math.sin(D.yaw),f=Math.min(1,(D.bt-.55)*3)*Math.min(1,Math.max(0,(PEE-.15-D.bt)*2.6)),ox=D.ps*1.75*f,oz=-.5*f,vx=ox*c+oz*s,vz=-ox*s+oz*c,vy=.7*f,T=(vy+Math.sqrt(vy*vy+22*Math.max(.05,va.y)))/11;
+    B.waist.localToWorld(va.set(D.ps*.05,-.40,-.10));const c=Math.cos(D.yaw),s=Math.sin(D.yaw),f=Math.min(1,(D.bt-.75)*3)*Math.min(1,Math.max(0,(PEE-.15-D.bt)*2.6)),ox=D.ps*1.9*f,oz=.25*f,vx=ox*c+oz*s,vz=-ox*s+oz*c,vy=.7*f,T=(vy+Math.sqrt(vy*vy+22*Math.max(.05,va.y)))/11;
     for(let i=0;i<34;i++){const q=((i+T0*52)%34)/34*T,w=Math.sin(i*5.3+T0*9)*.012;o3.position.set(va.x+vx*q+w,Math.max(.01,va.y+vy*q-5.5*q*q),va.z+vz*q+w);const r=(.017+.012*((i*7)%5)/5)*(f>.05?1:0);o3.scale.set(r,r*2.1,r);o3.updateMatrix();STREAM.setMatrixAt(i,o3.matrix)}STREAM.instanceMatrix.needsUpdate=true;
     const p=curPool;p.m.position.set(va.x+vx*T,.022+p.i*.002,va.z+vz*T);if(Math.random()<dt*9)spawn('drop',va.x+vx*T,.1,va.z+vz*T,rr(.7),1.1,rr(.7),.35,.07);
     if(D.busy!=='pee')peeOn=false}
