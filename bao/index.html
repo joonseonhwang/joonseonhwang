@@ -8,7 +8,7 @@
 <meta name="description" content="복슬복슬 강아지 바오와 공원에서 뛰노는 3D 게임">
 <meta property="og:title" content="바오랑 산책"><meta property="og:description" content="복슬복슬 강아지 바오와 공원에서 뛰놀아요"><meta property="og:type" content="website"><meta property="og:image" content="https://joonseonhwang.github.io/joonseonhwang/bao/icons/og.jpg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="바오랑 산책">
-<style>@font-face{font-family:Jua;src:url(jua.woff2?v=5e1fa8cec4) format('woff2');font-display:swap}</style>
+<style>@font-face{font-family:Jua;src:url(jua.woff2?v=c571c7389f) format('woff2');font-display:swap}</style>
 <style>
 /* 색: 하얀 털(milk), 귀 안쪽 연갈색(tan), 코 진갈색(ink), 공원 초록은 화면이 담당 */
 :root{--ink:#3b2a1e;--milk:#fffaf2;--tan:#e0a868;--deep:#7a4b28;--red:#d9483b}
@@ -132,6 +132,16 @@ body.pil #toast{bottom:calc(env(safe-area-inset-bottom) + 358px)}.cl{display:gri
 @media (max-height:480px){#snsP{top:12px;right:130px;bottom:auto}body.pil #toast,#play.rp~#toast{bottom:150px}#resG button{padding:3px 10px 3px 6px;font-size:15px}.rk{font-size:34px}}
 .vol{display:grid;gap:4px;background:var(--milk);border-radius:18px;padding:8px 18px}.vol label{display:grid;grid-template-columns:58px 1fr;align-items:center;gap:12px;font-size:17px;min-height:44px}.vol input{width:100%;height:32px;accent-color:#d98a3a}
 @media (max-height:480px){#res{overflow-y:auto;align-content:safe end;max-height:100%;padding-top:18px;padding-bottom:14px}#resG button{min-height:44px}#resG .gi{width:36px;height:36px}#res .btn{min-height:46px}}
+/* 정예, 친구, 옷장 */
+.nt{position:fixed;left:0;top:0;pointer-events:none;font-size:17px;line-height:1.1;text-align:center;white-space:nowrap;color:#ffd34d;-webkit-text-stroke:5px #2a1c14;paint-order:stroke fill}.nt small{display:block;font-size:13px;color:#fffaf2}#meN{color:#fffaf2}#meN small{color:#ffc2dc}.nt[hidden]{display:none}body.ult .nt,#play.done~#rpg .nt{display:none}
+.us{position:absolute;left:4px;top:1px;font-weight:400;font-size:16px;line-height:1;color:#ff8a1e;-webkit-text-stroke:3px #fffaf2;paint-order:stroke fill}.slots button{position:relative}.tr{color:#b3500a;line-height:1.35}
+#resG .lgd{box-shadow:0 0 0 3px #ff9d42,0 0 18px 3px rgba(255,157,66,.65);background:#fff3df}#resG .lgd small{color:#b3500a}#resG p{margin:0;text-align:center;color:#ffcf7a;font-size:19px;-webkit-text-stroke:5px #2a1c14;paint-order:stroke fill}#resG .fc{display:flex;align-items:center;gap:10px;text-align:left;border-radius:16px;padding:4px 14px 4px 6px;font-size:17px;line-height:1.15;background:#ffeaf2;color:var(--ink);width:100%}#resG .fc small{color:#c2436f;font-size:14px}#resG .fc .mi{width:52px;height:52px;flex:none}
+.mi{display:block;background:var(--mi) calc(var(--x)*16.667%) calc(var(--y)*50%)/700% 300% no-repeat}
+.frg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.frg button{display:grid;justify-items:center;gap:2px;padding:6px 2px 7px;border-radius:16px;align-content:start;background:var(--milk)}.frg .mi{width:min(64px,100%);aspect-ratio:1}.frg small{font-size:13px;line-height:1.15;word-break:keep-all}.frg i{font-style:normal;font-size:13px;line-height:1;color:#e2557f;min-height:13px}.frg .no .mi{filter:brightness(0);opacity:.22}.frg .no small{opacity:.55}.frg .on{box-shadow:0 0 0 3px var(--tan)}.frg .pl{background:#ffe3ee}
+.det.frd{grid-template-columns:84px minmax(0,1fr)!important;--r:#ff9ac0}.frd>.mi{width:84px;height:84px;grid-column:1!important;grid-row:1/4}.mi.dim{filter:brightness(0);opacity:.22}.frd>.go,.frd>.row{grid-column:1/-1!important}.frd .go{background:var(--tan);border-radius:13px;min-height:48px;font-size:18px;box-shadow:0 2px 0 rgba(59,42,30,.2)}
+#res{overflow-y:auto;max-height:100%;align-content:safe end}#resG{width:100%}#resG button{width:100%}#res.pk .two,#res.pk #resH{display:none}#res.pk{padding-top:24px;gap:9px}#res.pk #resN{opacity:.5}@media (max-height:600px) and (orientation:portrait){#res.pk .sub{display:none}#res.pk h2{font-size:28px}}
+.lkp{display:block;width:170px;height:170px;object-fit:cover;margin:0 auto;border-radius:22px;background:#dcebd0;position:sticky;top:0;z-index:2;box-shadow:0 0 0 5px #f4ead8,0 8px 18px rgba(59,42,30,.25)}#resG small{word-break:keep-all}.lkr{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}.lkr button{aspect-ratio:1;border-radius:14px;display:grid;place-content:center;padding:2px;background:var(--milk);font-size:14px;line-height:1.15;word-break:keep-all}.lkr .gi{width:50px;height:50px}.lkr .on{box-shadow:0 0 0 3px var(--tan);background:#ffe9c2}.lkr .no{opacity:.28}.lkr .no .gi{filter:brightness(0)}
+@media (max-width:400px){#bagP [role=tab]{padding:0 14px}}
 </style>
 </head>
 <body>
@@ -165,7 +175,7 @@ body.pil #toast{bottom:calc(env(safe-area-inset-bottom) + 358px)}.cl{display:gri
 <p class="info"><span id="stg"></span> <span id="wv"></span>, 골드 <span id="gT">0</span></p>
 <button class="round" id="bagB" aria-label="가방"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"><path d="M5 9h14l1 11H4zM9 9V7a3 3 0 0 1 6 0v2M9 13h6"/></svg></button>
 <div id="boss" hidden><span id="bossN"></span><div class="bar"><i id="bossB"></i></div><div id="bpip" aria-hidden="true"><i></i><i></i><i></i></div></div>
-<div id="combo" hidden></div><svg id="arr" viewBox="0 0 24 24" hidden><path d="M12 3 21 20 12 15 3 20z" fill="#ff5a48" stroke="#2a1c14" stroke-width="2" stroke-linejoin="round"/></svg>
+<div id="elN" class="nt" hidden></div><div id="meN" class="nt" hidden></div><div id="combo" hidden></div><svg id="arr" viewBox="0 0 24 24" hidden><path d="M12 3 21 20 12 15 3 20z" fill="#ff5a48" stroke="#2a1c14" stroke-width="2" stroke-linejoin="round"/></svg>
 <div class="pad"><button id="atk" aria-label="공격"><span class="ic"></span><span id="atkL">공격</span></button><div id="sks"></div>
 <button class="sk" id="pot" aria-label="물약"><span class="ic" style="--x:3;--y:2"></span><i id="potN" class="n">3</i><small>물약</small></button>
 <button class="sk" id="gd" aria-label="막기, 딱 맞추면 패링"><span class="ic" style="--x:1;--y:2"></span><small>막기</small></button>
@@ -173,7 +183,7 @@ body.pil #toast{bottom:calc(env(safe-area-inset-bottom) + 358px)}.cl{display:gri
 <button class="sk" id="rj" aria-label="점프로 피하기"><span class="ic" style="--x:2;--y:2"></span><small>점프</small></button></div>
 <section id="res" class="sheet" hidden><h2 id="resT"></h2><p class="sub" id="resS"></p><div id="resG"></div><button class="btn go" id="resN"></button><div class="two"><button class="btn" id="resB">가방</button><button class="btn" id="resShop">상점</button></div><button class="btn" id="resP">이전 단계에서 더 키우기</button><button class="lnk" id="resH">처음 화면</button></section>
 <p id="shopTip" hidden></p></div>
-<section id="bagP" hidden><header><div role="tablist"><button role="tab" data-t="eq">장비</button><button role="tab" data-t="sk">스킬</button><button role="tab" data-t="shop">상점</button></div><button id="bagX" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div id="bagC"></div></section>
+<section id="bagP" hidden><header><div role="tablist"><button role="tab" data-t="eq">장비</button><button role="tab" data-t="sk">스킬</button><button role="tab" data-t="fr">친구</button><button role="tab" data-t="shop">상점</button></div><button id="bagX" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div id="bagC"></div></section>
 <section id="over" class="sheet" hidden><p class="sub">바오가 모은 뼈다귀</p><div class="n" id="overN">0</div><p class="sub" id="overB"></p><button class="btn go" id="again">한 번 더</button><button class="btn" id="toHome">처음 화면</button></section>
 <section id="menu" class="sheet" hidden><button class="btn go" id="resume">계속하기</button><button class="btn" id="toHome2">처음 화면</button><div class="vol"><label>효과음<input type="range" id="v_fx" min="0" max="100" step="5"></label><label>음악<input type="range" id="v_mu" min="0" max="100" step="5"></label></div><p id="stat" style="margin:0"></p></section>
 <button class="round" id="snsB" aria-label="킁킁 소식"><svg viewBox="0 0 24 24"><path d="M3.500 4h17v12.500H12L7 20.500v-4H3.500z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g fill="currentColor"><ellipse cx="12" cy="12.200" rx="2.700" ry="2.200"/><circle cx="8.400" cy="9.800" r="1.100"/><circle cx="10.700" cy="7.700" r="1.150"/><circle cx="13.300" cy="7.700" r="1.150"/><circle cx="15.600" cy="9.800" r="1.100"/></g></svg><b id="snsN" hidden></b></button>
@@ -181,9 +191,9 @@ body.pil #toast{bottom:calc(env(safe-area-inset-bottom) + 358px)}.cl{display:gri
 <section id="sns" hidden aria-label="킁킁 소식"><header><h3>킁킁 소식</h3><div role="tablist" style="display:flex;gap:6px"><button role="tab" data-s="all">동네 글</button><button role="tab" data-s="me">내 글</button></div><button id="snsX" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div id="snsC"></div></section>
 <div id="ultO" aria-hidden="true"><div class="ln"></div><div class="bd"><small>필살기</small><b id="ultN"></b></div><div class="fl"></div></div>
 <div id="load">바오 털을 빗는 중이에요</div>
-<script>window.BAOV="5e1fa8cec4"</script>
-<script src="three.min.js?v=5e1fa8cec4"></script>
-<script src="game.js?v=5e1fa8cec4"></script>
+<script>window.BAOV="c571c7389f"</script>
+<script src="three.min.js?v=c571c7389f"></script>
+<script src="game.js?v=c571c7389f"></script>
 <script>
 { // 설치 안내 + 오프라인 실행
   const $=i=>document.getElementById(i),app=['fullscreen','standalone'].some(m=>matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone;let ev=null;
