@@ -8,7 +8,7 @@
 <meta name="description" content="복슬복슬 강아지 바오와 공원에서 뛰노는 3D 게임">
 <meta property="og:title" content="바오랑 산책"><meta property="og:description" content="복슬복슬 강아지 바오와 공원에서 뛰놀아요"><meta property="og:type" content="website"><meta property="og:image" content="https://joonseonhwang.github.io/joonseonhwang/bao/icons/og.jpg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="바오랑 산책">
-<style>@font-face{font-family:Jua;src:url(jua.woff2?v=619cf15386) format('woff2');font-display:swap}</style>
+<style>@font-face{font-family:Jua;src:url(jua.woff2?v=ee21f096a6) format('woff2');font-display:swap}</style>
 <style>
 /* 색: 하얀 털(milk), 귀 안쪽 연갈색(tan), 코 진갈색(ink), 공원 초록은 화면이 담당 */
 :root{--ink:#3b2a1e;--milk:#fffaf2;--tan:#e0a868;--deep:#7a4b28;--red:#d9483b}
@@ -53,7 +53,7 @@ h1{margin:0;font-size:clamp(46px,14vw,64px);line-height:1.05;font-weight:400;col
 #tag small{font-size:13px;margin-left:5px;color:#ffe9c4}#map{position:fixed;left:calc(env(safe-area-inset-left) + 12px);top:calc(env(safe-area-inset-top) + 70px);width:92px;height:92px;border-radius:50%;border:3px solid var(--milk);box-shadow:0 3px 0 rgba(59,42,30,.25);pointer-events:none;display:none}#play.fr~#map{display:block}@media (max-height:480px){#map{width:78px;height:78px;top:66px}}
 #tag em{display:block;font-style:normal;font-size:13px;color:#ff8fa8}
 #vig{position:fixed;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 90px 24px rgba(214,40,30,.85)}#vig.go{animation:vig .45s ease-out}@keyframes vig{0%{opacity:1}100%{opacity:0}}
-#toast{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 292px);text-align:center;font-size:19px;-webkit-text-stroke:5px #2a1c14;paint-order:stroke fill;pointer-events:none;opacity:0;z-index:7}#toast.go{animation:pop 1.900s ease-out}
+#toast{position:fixed;left:0;right:0;padding:0 18px;line-height:1.25;word-break:keep-all;bottom:calc(env(safe-area-inset-bottom) + 292px);text-align:center;font-size:19px;-webkit-text-stroke:5px #2a1c14;paint-order:stroke fill;pointer-events:none;opacity:0;z-index:7}#toast.go{animation:pop 1.900s ease-out}
 .hud{position:fixed;left:calc(env(safe-area-inset-left) + 68px);top:calc(env(safe-area-inset-top) + 12px);display:grid;grid-template-columns:38px 1fr;gap:6px;width:min(210px,calc(100vw - 196px));align-items:center}
 .hud>b{height:42px;border-radius:12px;background:var(--ink);color:#ffe27a;display:grid;place-content:center;font-size:21px;font-weight:400}
 .bar{position:relative;height:9px;border-radius:5px;background:rgba(42,28,20,.75);overflow:hidden;margin-bottom:3px}.bar i{position:absolute;inset:0;background:#4c9df0;transform-origin:0 50%}.bar.hp{height:20px;border-radius:7px}.bar.hp i{background:#e5483b}.bar.ex{height:5px;margin:0}.bar.ex i{background:#ffd34d}.bar span{position:absolute;inset:0;display:grid;place-content:center;font-size:13px;line-height:1;color:#fff}
@@ -73,7 +73,23 @@ h1{margin:0;font-size:clamp(46px,14vw,64px);line-height:1.05;font-weight:400;col
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}.grid button{position:relative;aspect-ratio:1;border-radius:13px;border:3px solid var(--r);background:var(--milk);display:grid;place-content:center;padding:0}.grid button.on{background:#ffe9c2;border-color:var(--ink)}.grid svg{width:32px;height:32px}.grid u{position:absolute;right:4px;top:0;font-size:18px}.grid p{grid-column:1/-1}
 u{text-decoration:none}.up{color:#2c8a3c}.dn{color:#c23a2c}.det{background:var(--milk);border-radius:16px;padding:12px 14px;border:3px solid var(--r);display:grid;gap:5px}.det b,.skr b{font-weight:400;font-size:19px}.row{display:flex;flex-wrap:wrap;gap:8px}.row button,.skr button{border-radius:13px;min-height:46px;padding:0 15px;box-shadow:0 2px 0 rgba(59,42,30,.2)}.row .go{background:var(--tan)}
 .skr{display:flex;align-items:center;gap:12px;background:var(--milk);border-radius:16px;padding:12px 14px}.skr>svg{flex:none;width:34px;height:34px}.skr>div{flex:1}.skr button{flex:none;background:var(--tan)}button:disabled{opacity:.45;cursor:default}
-@media (max-height:480px){#toast{bottom:150px}#boss{top:12px;left:44%;right:24%}#combo{top:36%;right:210px}#res{left:auto;right:0;width:340px;top:0;align-content:end;gap:8px}h2{font-size:28px}}
+/* 킁킁 소식 */
+body.pil #toast{bottom:calc(env(safe-area-inset-bottom) + 358px)}.cl{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.cl:empty{display:none}
+#snsB{display:none;right:calc(env(safe-area-inset-right) + 68px)}#title:not([hidden])~#snsB,body.fr #snsB{display:grid}#snsB svg{width:30px;height:30px}#snsN{position:absolute;right:-3px;top:-4px;min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:var(--red);color:#fff;font-size:13px;line-height:21px;font-weight:400}
+.av{display:block;flex:none;border-radius:50%;background-size:500% 500%;background-color:#dcebd0}
+#snsP{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 288px);z-index:3;display:flex;align-items:center;gap:10px;height:58px;padding:0 20px 0 7px;border-radius:29px;font-size:19px;white-space:nowrap;box-shadow:0 4px 0 rgba(59,42,30,.25)}#snsP:active{transform:translateX(-50%) translateY(2px)}@media (max-height:480px){#snsP{bottom:calc(env(safe-area-inset-bottom) + 20px)}}
+#sns{position:fixed;inset:0;z-index:8;background:#f1e6d2;display:grid;grid-template-rows:auto 1fr;padding-top:env(safe-area-inset-top)}#sns>header{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--ink)}#sns>header h3{margin:0 auto 0 4px;font-size:21px;font-weight:400;color:var(--milk);white-space:nowrap}#sns [role=tab]{min-height:44px;padding:0 13px;border-radius:12px;background:#5a4434;color:var(--milk);font-size:16px;white-space:nowrap}#sns [aria-selected=true]{background:var(--tan);color:var(--ink)}#snsX{width:44px;height:44px;border-radius:50%;display:grid;place-content:center;flex:none}#snsX svg{width:23px;height:23px}
+#snsC{overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:14px 14px calc(env(safe-area-inset-bottom) + 40px)}#snsC>*{width:min(460px,100%);margin:0 auto 14px}
+.ut,#sns textarea,#sns input{font-family:system-ui,-apple-system,'Noto Sans KR',sans-serif;font-size:16px;line-height:1.5;word-break:break-word;overflow-wrap:anywhere}#sns b{font-weight:400}#sns small{color:#8a705a;font-size:13px}
+.post,.wrt{background:var(--milk);border-radius:20px;overflow:hidden;padding:12px 14px}.post>header,.wrt>header{display:flex;align-items:center;gap:10px;margin-bottom:10px;line-height:1.25}.post>header>div{flex:1;min-width:0}.post>header b{display:block;font-size:18px}.post>header b small{margin-left:6px}.wrt>header b{display:block;font-size:18px}
+.post .ph{display:block;width:calc(100% + 28px);margin:0 -14px 10px;aspect-ratio:1;object-fit:cover;background-color:#dcebd0}.post p.ut{margin:0 0 8px;white-space:pre-wrap}
+.ac{display:flex;gap:6px;margin-left:-8px}.lk{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;background:none;font-size:16px;color:#6b5443}.lk svg{width:23px;height:23px}.lk.on{color:#e2552f}.lk.on svg{animation:lkp .3s ease-out}@keyframes lkp{40%{transform:scale(1.35)}}
+.cms{border-top:1px solid #eadcc5;padding-top:11px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.cm{display:flex;gap:9px;align-items:flex-start}.cm>div{min-width:0;background:#f5ecdc;border-radius:5px 15px 15px 15px;padding:7px 12px 8px}.cm b{display:block;font-size:15px;color:#7a5a3c}.cm .ut{font-size:15px}.wt{margin:0 0 0 43px;color:#8a705a;font-size:14px;animation:wtp 1s infinite alternate}@keyframes wtp{to{opacity:.45}}
+.in{display:flex;gap:8px;margin-top:2px}#sns input,#sns textarea{flex:1;min-width:0;border:2px solid #e2d2b8;border-radius:14px;background:#fff;color:var(--ink);padding:9px 12px;user-select:text;-webkit-user-select:text;outline:none}#sns input:focus,#sns textarea:focus{border-color:var(--tan)}.in button{flex:none;border-radius:14px;padding:0 16px;min-height:46px;background:var(--tan)}
+.del{min-height:40px;padding:0 10px;border-radius:12px;background:none;color:#8a705a;font-size:14px}.del.on{background:var(--red);color:#fff}
+#snsC>.wr{display:block;min-height:54px;border-radius:18px;background:var(--tan);font-size:19px;box-shadow:0 3px 0 rgba(59,42,30,.2)}.emp{text-align:center;color:#7d6552;font-size:15px;word-break:keep-all;padding:6px 10px}
+.two_{display:grid;grid-template-columns:116px 1fr;gap:12px}.two_ img{width:116px;height:116px;border-radius:14px;object-fit:cover}.two_>div{display:grid;align-content:start}.two_ textarea{width:100%;height:98px;resize:none}.ct{text-align:right}.wrt .row{margin:12px 0 14px}.wrt .row button{background:#efe2cb;min-height:50px}.wrt .row .go{flex:1;background:var(--tan);font-size:19px}.hd{margin:0 0 8px;font-size:15px;color:#7d6552}.chs{display:grid;gap:7px}.chs button{text-align:left;background:#f5ecdc;border-radius:13px;padding:10px 13px;font-size:16px;line-height:1.35;word-break:keep-all}
+@media (max-height:480px){#toast,body.pil #toast{bottom:150px}#boss{top:12px;left:44%;right:24%}#combo{top:36%;right:210px}#res{left:auto;right:0;width:340px;top:0;align-content:end;gap:8px}h2{font-size:28px}}
 #load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#bfe3f2;font-size:24px;padding:24px;transition:opacity .5s;z-index:9}#load.off{opacity:0;pointer-events:none}
 @media (max-height:480px){#title .top{top:14px}h1{font-size:44px}.sheet{grid-auto-flow:row}#title{left:auto;right:12px;width:310px;padding-bottom:16px;gap:9px}.sheet .btn{min-height:50px;font-size:19px}#over{left:auto;right:12px;width:310px}#joy{width:140px;height:140px}.acts button{width:62px;height:62px}.acts{grid-template-columns:62px 62px;gap:9px}}
 </style>
@@ -86,7 +102,7 @@ u{text-decoration:none}.up{color:#2c8a3c}.dn{color:#c23a2c}.det{background:var(-
 <p class="sub" id="bestT"></p>
 <button class="btn" id="install" hidden>폰에 앱으로 설치</button>
 <p class="sub" id="how" hidden>메뉴에서 홈 화면에 추가하면 앱처럼 열려요</p>
-<p class="sub keys">WASD 달리기, Shift 걷기, 스페이스 점프, C 앉기, F 짖기, E 공, Q 쉬, Z 응가. 나무나 울타리 앞에서 점프하면 오르거나 넘어요. 모험에서는 J 공격, K L U I 스킬, O 막기, H 물약, B 가방</p></section>
+<p class="sub keys">WASD 달리기, Shift 걷기, 스페이스 점프, C 앉기, F 짖기, E 공, Q 쉬, Z 응가, X 냄새 맡기, N 소식. 나무나 울타리 앞에서 점프하면 오르거나 넘어요. 모험에서는 J 공격, K L U I 스킬, O 막기, H 물약, B 가방</p></section>
 <div id="play" hidden>
 <button class="round" id="pauseB" aria-label="잠깐 멈춤"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
 <div id="joy" aria-label="움직이기"><div id="knob"><svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><ellipse cx="5" cy="11" rx="2" ry="2.7"/><ellipse cx="9.4" cy="6.6" rx="2.1" ry="2.9"/><ellipse cx="14.6" cy="6.6" rx="2.1" ry="2.9"/><ellipse cx="19" cy="11" rx="2" ry="2.7"/></svg></div></div>
@@ -119,10 +135,13 @@ u{text-decoration:none}.up{color:#2c8a3c}.dn{color:#c23a2c}.det{background:var(-
 <section id="bagP" hidden><header><div role="tablist"><button role="tab" data-t="eq">장비</button><button role="tab" data-t="sk">스킬</button><button role="tab" data-t="shop">상점</button></div><button id="bagX" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div id="bagC"></div></section>
 <section id="over" class="sheet" hidden><p class="sub">바오가 모은 뼈다귀</p><div class="n" id="overN">0</div><p class="sub" id="overB"></p><button class="btn go" id="again">한 번 더</button><button class="btn" id="toHome">처음 화면</button></section>
 <section id="menu" class="sheet" hidden><button class="btn go" id="resume">계속하기</button><button class="btn" id="toHome2">처음 화면</button><p id="stat" style="margin:0"></p></section>
+<button class="round" id="snsB" aria-label="킁킁 소식"><svg viewBox="0 0 24 24"><path d="M3.500 4h17v12.500H12L7 20.500v-4H3.500z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g fill="currentColor"><ellipse cx="12" cy="12.200" rx="2.700" ry="2.200"/><circle cx="8.400" cy="9.800" r="1.100"/><circle cx="10.700" cy="7.700" r="1.150"/><circle cx="13.300" cy="7.700" r="1.150"/><circle cx="15.600" cy="9.800" r="1.100"/></g></svg><b id="snsN" hidden></b></button>
+<button id="snsP" hidden></button>
+<section id="sns" hidden aria-label="킁킁 소식"><header><h3>킁킁 소식</h3><div role="tablist" style="display:flex;gap:6px"><button role="tab" data-s="all">동네 글</button><button role="tab" data-s="me">내 글</button></div><button id="snsX" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div id="snsC"></div></section>
 <div id="load">바오 털을 빗는 중이에요</div>
-<script>window.BAOV="619cf15386"</script>
-<script src="three.min.js?v=619cf15386"></script>
-<script src="game.js?v=619cf15386"></script>
+<script>window.BAOV="ee21f096a6"</script>
+<script src="three.min.js?v=ee21f096a6"></script>
+<script src="game.js?v=ee21f096a6"></script>
 <script>
 { // 설치 안내 + 오프라인 실행
   const $=i=>document.getElementById(i),app=['fullscreen','standalone'].some(m=>matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone;let ev=null;
