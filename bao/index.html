@@ -8,7 +8,7 @@
 <meta name="description" content="복슬복슬 강아지 바오와 공원에서 뛰노는 3D 게임">
 <meta property="og:title" content="바오랑 산책"><meta property="og:description" content="복슬복슬 강아지 바오와 공원에서 뛰놀아요"><meta property="og:type" content="website"><meta property="og:image" content="https://joonseonhwang.github.io/joonseonhwang/bao/icons/og.jpg">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="바오랑 산책">
-<style>@font-face{font-family:Jua;src:url(jua.woff2?v=a234f2cc82) format('woff2');font-display:swap}</style>
+<style>@font-face{font-family:Jua;src:url(jua.woff2?v=0327ed0846) format('woff2');font-display:swap}</style>
 <style>
 /* 색: 하얀 털(milk), 귀 안쪽 연갈색(tan), 코 진갈색(ink), 공원 초록은 화면이 담당 */
 :root{--ink:#3b2a1e;--milk:#fffaf2;--tan:#e0a868;--deep:#7a4b28;--red:#d9483b}
@@ -114,6 +114,7 @@ body.pil #toast{bottom:calc(env(safe-area-inset-bottom) + 358px)}.cl{display:gri
 .two_{display:grid;grid-template-columns:116px 1fr;gap:12px}.two_ img{width:116px;height:116px;border-radius:14px;object-fit:cover}.two_>div{display:grid;align-content:start}.two_ textarea{width:100%;height:98px;resize:none}.ct{text-align:right}.wrt .row{margin:12px 0 14px}.wrt .row button{background:#efe2cb;min-height:50px}.wrt .row .go{flex:1;background:var(--tan);font-size:19px}.hd{margin:0 0 8px;font-size:15px;color:#7d6552}.chs{display:grid;gap:7px}.chs button{text-align:left;background:#f5ecdc;border-radius:13px;padding:10px 13px;font-size:16px;line-height:1.35;word-break:keep-all}
 @media (max-height:480px){#toast,body.pil #toast{bottom:150px}#boss{top:12px;left:44%;right:24%}#combo{top:66px;right:16px}#res{left:auto;right:0;width:340px;top:0;align-content:end;gap:8px}h2{font-size:28px}}
 #load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#bfe3f2;font-size:24px;padding:24px;transition:opacity .5s;z-index:9}#load.off{opacity:0;pointer-events:none}
+@media (max-height:335px){#menu.sheet{top:0;gap:7px;align-content:start;overflow:auto;padding-top:8px;padding-bottom:8px}#menu .btn{min-height:44px}}
 @media (max-height:480px){#title .top{top:14px}h1{font-size:44px}.sheet{grid-auto-flow:row}#title{left:auto;right:12px;width:310px;padding-bottom:16px;gap:9px}.sheet .btn{min-height:50px;font-size:19px}#over{left:auto;right:12px;width:310px}#joy{width:140px;height:140px}.acts button{width:62px;height:62px}.acts{grid-template-columns:62px 62px;gap:9px}}
 
 .pad .sk small{display:none}.nb .pad .sk small{display:block;position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:12.500px;line-height:1;color:#fff;-webkit-text-stroke:4px #2a1c14;paint-order:stroke fill;z-index:2;pointer-events:none}.nb #potN{inset:5px 11px auto auto}
@@ -200,15 +201,15 @@ body.ult.aim #joy{opacity:1!important;pointer-events:auto!important}body.big .pa
 <section id="jobP" role="dialog" aria-label="직업 고르기" hidden><h2>어떤 바오가 될까요?</h2><div id="jobC"></div><div id="jobD"></div><button class="btn go" id="jobG"></button><button class="lnk" id="jobL"></button></section>
 <section id="bagP" hidden><header><div role="tablist"><button role="tab" data-t="eq">장비</button><button role="tab" data-t="sk">스킬</button><button role="tab" data-t="fr">친구</button><button role="tab" data-t="shop">상점</button></div><button id="bagX" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div id="bagC"></div></section>
 <section id="over" class="sheet" hidden><p class="sub">바오가 모은 뼈다귀</p><div class="n" id="overN">0</div><p class="sub" id="overB"></p><button class="btn go" id="again">한 번 더</button><button class="btn" id="toHome">처음 화면</button></section>
-<section id="menu" class="sheet" hidden><button class="btn go" id="resume">계속하기</button><button class="btn" id="toHome2">처음 화면</button><div class="vol"><label>효과음<input type="range" id="v_fx" min="0" max="100" step="5"></label><label>음악<input type="range" id="v_mu" min="0" max="100" step="5"></label></div><p id="stat" style="margin:0"></p></section>
+<section id="menu" class="sheet" hidden><button class="btn go" id="resume">계속하기</button><button class="btn" id="toHome2">처음 화면</button><div class="vol"><label>효과음<input type="range" id="v_fx" min="0" max="100" step="5"></label><label>음악<input type="range" id="v_mu" min="0" max="100" step="5"></label></div><button class="btn" id="gfxB">화질 자동</button><p id="stat" style="margin:0"></p></section>
 <button class="round" id="snsB" aria-label="킁킁 소식"><svg viewBox="0 0 24 24"><path d="M3.500 4h17v12.500H12L7 20.500v-4H3.500z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g fill="currentColor"><ellipse cx="12" cy="12.200" rx="2.700" ry="2.200"/><circle cx="8.400" cy="9.800" r="1.100"/><circle cx="10.700" cy="7.700" r="1.150"/><circle cx="13.300" cy="7.700" r="1.150"/><circle cx="15.600" cy="9.800" r="1.100"/></g></svg><b id="snsN" hidden></b></button>
 <button id="snsP" hidden></button>
 <section id="sns" hidden aria-label="킁킁 소식"><header><h3>킁킁 소식</h3><div role="tablist" style="display:flex;gap:6px"><button role="tab" data-s="all">동네 글</button><button role="tab" data-s="me">내 글</button></div><button id="snsX" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div id="snsC"></div></section>
 <div id="ultO" aria-hidden="true"><div class="ln"></div><div class="bd"><small>필살기</small><b id="ultN"></b></div><div class="fl"></div></div><div id="ultH" aria-hidden="true" hidden><b></b><small></small><i></i></div>
 <div id="load">바오 털을 빗는 중이에요</div>
-<script>window.BAOV="a234f2cc82"</script>
-<script src="three.min.js?v=a234f2cc82"></script>
-<script src="game.js?v=a234f2cc82"></script>
+<script>window.BAOV="0327ed0846"</script>
+<script src="three.min.js?v=0327ed0846"></script>
+<script src="game.js?v=0327ed0846"></script>
 <script>
 { // 설치 안내 + 오프라인 실행
   const $=i=>document.getElementById(i),app=['fullscreen','standalone'].some(m=>matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone;let ev=null;
