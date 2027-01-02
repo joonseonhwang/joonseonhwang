@@ -1,5 +1,5 @@
 // 버전은 mk.py가 파일 내용으로 자동 생성
-const V = '8f85ade75f', CACHE = 'bao-' + V;
+const V = 'a234f2cc82', CACHE = 'bao-' + V;
 const FILES = ['./', './index.html', './game.js?v=' + V, './three.min.js?v=' + V, './jua.woff2?v=' + V, './av.webp?v=' + V, './ph.webp?v=' + V, './ic.webp?v=' + V, './gi.webp?v=' + V, './mi.webp?v=' + V, './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('bao-') && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));
